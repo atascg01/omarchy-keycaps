@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Wayland
 import qs.Commons
+import qs.Commons as Commons
 
 // Keycaps panel: a bottom-centered row of Omarchy-styled keycaps. Rendered
 // from the keys service's heldModel.
@@ -107,9 +108,9 @@ Item {
               anchors.bottom: parent.bottom
               height: parent.height - root.capLip
               radius: Style.cornerRadius * root.keycapScale
-              color: Qt.darker(Color.popups.background, 1.3)
+              color: Qt.darker(Commons.Color.popups.background, 1.3)
               border.width: 1
-              border.color: Util.alpha(Color.popups.border, 0.4)
+              border.color: Util.alpha(Commons.Color.popups.border, 0.4)
             }
 
             // Keycap top face that depresses when pressed
@@ -123,13 +124,13 @@ Item {
 
               // Solid opaque popup background tinted with theme accent when pressed
               color: keycapDelegate.isHeld
-                ? Qt.tint(Color.popups.background, Util.alpha(Color.accent, 0.22))
-                : Color.popups.background
+                ? Qt.tint(Commons.Color.popups.background, Util.alpha(Commons.Color.accent, 0.22))
+                : Commons.Color.popups.background
 
               border.width: keycapDelegate.isHeld ? Math.max(1.5, Style.space(1.5)) : 1
               border.color: keycapDelegate.isHeld
-                ? Color.accent
-                : Util.alpha(Color.popups.border, 0.65)
+                ? Commons.Color.accent
+                : Util.alpha(Commons.Color.popups.border, 0.65)
 
               Behavior on y {
                 NumberAnimation { duration: 60; easing.type: Easing.OutQuad }
@@ -149,7 +150,7 @@ Item {
                 anchors.margins: 1
                 height: 1
                 radius: parent.radius
-                color: Util.alpha(Color.foreground, keycapDelegate.isHeld ? 0.25 : 0.12)
+                color: Util.alpha(Commons.Color.foreground, keycapDelegate.isHeld ? 0.25 : 0.12)
               }
 
               Text {
@@ -157,7 +158,7 @@ Item {
                 anchors.centerIn: parent
                 text: modelData.label
                 textFormat: Text.PlainText
-                color: Color.popups.text
+                color: Commons.Color.popups.text
                 font.family: Style.font.family
                 font.bold: true
                 font.pixelSize: Math.max(1, Math.round(Style.font.body * root.keycapScale))
